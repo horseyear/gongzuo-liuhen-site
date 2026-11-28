@@ -972,7 +972,7 @@ function renderReport(Dd, text){
   o+='<section class="sec"><h4>AI 深化 <i>可选</i></h4>'
     +'<div id="aiDeep">'+(S.ai.key
       ? '<div class="tip" style="margin:0 0 9px">已配置大模型接口，可把上面的数据交给模型生成更自然的口述版、汇报版。</div><button class="btn sm primary" data-act="llm">用大模型润色成文</button>'
-      : '<div class="tip" style="margin:0 0 9px">未配置接口时，本应用使用内置分析引擎离线生成（无需联网）。填写接口密钥后可调用大模型进一步润色。</div><div class="rep-acts"><button class="btn sm" data-act="settings">去配置接口</button><button class="btn sm" data-act="copy-prompt">复制提示词，粘贴到豆包等对话工具</button></div>')
+      : '<div class="tip" style="margin:0 0 9px">未配置接口时，本应用使用内置分析引擎离线生成（无需联网）。填写接口密钥后可调用大模型进一步润色。</div><div class="rep-acts"><button class="btn sm" data-act="settings">去配置接口</button><button class="btn sm" data-act="copy-prompt">复制提示词，粘贴到任意大模型对话工具</button></div>')
     +'</div></section>';
 
   return o;
@@ -1194,7 +1194,7 @@ function sheetSettings(){
       +'<div class="field"><label>常用动作（用「、」分隔，留痕时一点即填）</label><input id="stQuick" value="'+esc((S.quick||[]).join('、'))+'">'
         +'<div class="hint">留空则只保留「＋自定义」入口；最多 16 个。</div></div>'
       +'<div class="field"><label>AI 接口地址（兼容 OpenAI 格式）</label><input id="stBase" value="'+esc(a.base)+'" placeholder="https://api.openai.com/v1">'
-        +'<div class="hint">也可填豆包方舟 https://ark.cn-beijing.volces.com/api/v3 、DeepSeek https://api.deepseek.com/v1 等。</div></div>'
+        +'<div class="hint">也可填火山方舟 https://ark.cn-beijing.volces.com/api/v3 、DeepSeek https://api.deepseek.com/v1 等。</div></div>'
       +'<div class="grid2">'
         +'<div class="field"><label>模型名称</label><input id="stModel" value="'+esc(a.model)+'" placeholder="gpt-4o-mini"></div>'
         +'<div class="field"><label>接口密钥</label><input id="stKey" value="'+esc(a.key)+'" placeholder="sk-..." autocomplete="off"></div>'
@@ -1544,7 +1544,7 @@ function buildPrompt(){
 function copyPrompt(){
   var t=buildPrompt();
   if(!t){ toast('请先生成本期分析'); return; }
-  copyText(t,'提示词已复制，可粘贴到豆包等对话工具');
+  copyText(t,'提示词已复制，可粘贴到任意大模型对话工具');
 }
 
 /* ---------- 大模型 ---------- */
@@ -1579,7 +1579,7 @@ function llmRun(){
     box.dataset.txt=txt;
   }).catch(function(e){
     box.innerHTML='<div class="warnbox">调用失败：'+esc(e.message)+'。可能是密钥、模型名或跨域限制。'
-      +'<div class="rep-acts"><button class="btn sm" data-act="copy-prompt">复制提示词，粘贴到豆包等对话工具</button>'
+      +'<div class="rep-acts"><button class="btn sm" data-act="copy-prompt">复制提示词，粘贴到任意大模型对话工具</button>'
       +'<button class="btn sm" data-act="settings">检查接口配置</button></div></div>';
   });
 }
