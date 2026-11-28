@@ -21,12 +21,12 @@ python3 -m http.server 8080
 
 直接双击 `index.html` 也能打开；涉及本地存储、导出备份的功能以 HTTP/HTTPS 环境为准。
 
-## 当前发布：GitHub Pages
+## 当前状态：仅自己可见（未公开发布）
 
-- 仓库：`horseyear/gongzuo-liuhen-site`，分支 `main`，站点根目录 `/`。
-- 访问地址：https://horseyear.github.io/gongzuo-liuhen-site/
-- 推送 `main` 分支后 GitHub Pages 自动重新构建发布。
-- 入口：`/` 落地页，`/app.html` 应用，`/template.html` 模板包。
+- 仓库：`horseyear/gongzuo-liuhen-site`，**私有**，分支 `main`。
+- GitHub Pages 已禁用，公开访问地址已下线（返回 404）。
+- 重新公开发布：先将仓库改为公开，再在仓库设置中开启 Pages，分支 `main`、根目录 `/`；推送 `main` 后自动构建。
+- 入口文件：`/index.html` 落地页，`/app.html` 应用，`/template.html` 模板包。
 
 ## 迁移到 Cloudflare Pages（后续可选）
 
