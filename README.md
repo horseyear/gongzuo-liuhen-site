@@ -21,14 +21,20 @@ python3 -m http.server 8080
 
 直接双击 `index.html` 也能打开；涉及本地存储、导出备份的功能以 HTTP/HTTPS 环境为准。
 
-## 部署到 Cloudflare Pages
+## 当前发布：GitHub Pages
 
-### 方式 A：Git 仓库连接（推荐）
+- 仓库：`horseyear/gongzuo-liuhen-site`，分支 `main`，站点根目录 `/`。
+- 访问地址：https://horseyear.github.io/gongzuo-liuhen-site/
+- 推送 `main` 分支后 GitHub Pages 自动重新构建发布。
+- 入口：`/` 落地页，`/app.html` 应用，`/template.html` 模板包。
 
-1. 把本目录推送到 GitHub 仓库（默认分支 `main`）。
-2. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选择该仓库。
-3. 构建配置：**Framework preset** 留空；**Build command** 留空；**Build output directory** 填仓库根目录（`/` 或 `.`，依界面提示）。
-4. 保存后自动部署，获得 `*.pages.dev` 域名。
+## 迁移到 Cloudflare Pages（后续可选）
+
+### 方式 A：Git 仓库连接
+
+1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选择本仓库。
+2. 构建配置：**Framework preset** 留空；**Build command** 留空；**Build output directory** 填仓库根目录（`/` 或 `.`，依界面提示）。
+3. 保存后自动部署，获得 `*.pages.dev` 域名；之后可把自定义域名切过来。
 
 ### 方式 B：直传资产
 
